@@ -32,6 +32,15 @@ export const DAY_LABEL = {
   Mo: 'Lunes', Tu: 'Martes', We: 'Miércoles', Th: 'Jueves',
   Fr: 'Viernes', Sa: 'Sábado', Su: 'Domingo',
 }
+/** "Lunes a Viernes" solo cuando son tres o más días seguidos; si no, los nombra uno por uno. */
+export function daysLabel(days) {
+  const week = Object.keys(DAY_LABEL)
+  const names = days.map((d) => DAY_LABEL[d])
+  const inARow = days.every((d, i) => i === 0 || week.indexOf(d) === week.indexOf(days[i - 1]) + 1)
+  if (names.length > 2 && inARow) return `${names[0]} a ${names.at(-1)}`
+  return names.length > 1 ? `${names.slice(0, -1).join(', ')} y ${names.at(-1)}` : names[0]
+}
+
 const DAY_SCHEMA = {
   Mo: 'Monday', Tu: 'Tuesday', We: 'Wednesday', Th: 'Thursday',
   Fr: 'Friday', Sa: 'Saturday', Su: 'Sunday',
