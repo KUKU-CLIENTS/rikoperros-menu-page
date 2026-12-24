@@ -1,7 +1,7 @@
 // Pinta las secciones a partir de src/data/site.json. Sección sin datos = sección oculta.
 import site from '@site-data'
 import { h, put } from './dom.js'
-import { DAY_LABEL, formatCOP, isE164, visibleCategories } from './site-utils.js'
+import { daysLabel, formatCOP, isE164, visibleCategories } from './site-utils.js'
 
 const { business: b, hero, about, address: a, social } = site
 const $ = (id) => document.getElementById(id)
@@ -89,7 +89,6 @@ function renderAbout() {
 }
 
 const timeLabel = (r) => `${r.opens} - ${r.closes}`
-const daysLabel = (days) => days.length === 1 ? DAY_LABEL[days[0]] : `${DAY_LABEL[days[0]]} a ${DAY_LABEL[days[days.length - 1]]}`
 
 // ── Ubicación ──
 function renderLocation() {
