@@ -26,9 +26,11 @@ Publicado en https://rikomenu.kukustudio.com.co/ (también https://rikoperros-me
 - Proyecto Cloudflare Pages: `rikoperros-menu` (cuenta KUKU), direct upload (sin build en Cloudflare).
 - DNS: CNAME `rikomenu` -> `rikoperros-menu.pages.dev` con proxy.
 
+> Desde diciembre de 2026 GitHub Actions no tiene presupuesto en `KUKU-CLIENTS`: los workflows de abajo no corren. Antes de unir un PR se corren las pruebas en local, y se publica con la subida manual.
+
 Para actualizar: fusionar `dev` en `main`. `.github/workflows/deploy-prod.yml` se dispara con cada push a `main`, corre los tests, compila sin `PUBLIC_ENV` (falla si el build trae noindex o PREVIEW) y publica con `wrangler pages deploy --project-name=rikoperros-menu --branch=main`. Usa los mismos secretos que el deploy de dev.
 
-Subida manual, solo como respaldo:
+Subida manual, mientras Actions no corra:
 
 1. `npm ci && npm run build`
 2. En el proyecto `rikoperros-menu`: "Create deployment" y subir `dist/`.
